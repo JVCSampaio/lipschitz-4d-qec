@@ -132,6 +132,7 @@ Table~\ref{tab:family} summarizes the complete certified family alongside exact 
 \centering
 \caption{Certified 4D Lipschitz quaternion toric family vs.\ the 4D hypercubic toric code ($w_S = 6$, $\text{deg} = 4$, $w_M = 8$, $c_4 = 0$, $d_X = d_Z$ exact across all rows). Asterisks ($^*$) denote exact HiGHS MILP certification. Exact minimax energy barriers are computed over all $w!$ flip permutations via bitmask subset DP (for $w \le 16$). All six quaternion codes support exact Depth-1 transversal \texttt{Fold-H} and full-rank $6/6$ \texttt{Fold-CZ} with zero fixed points.}
 \label{tab:family}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Code & HNF & SNF ($G_q$) & Parameters & $\min\|c_i\wedge c_j\|_1$ & $d^2/n$ & Exact DP Barrier & Depth-1 Fold-CZ Pairs \\
@@ -144,7 +145,8 @@ $\mathbf{Q(2,1,1,1)}$ & $[1,1,7,7]$ & $\mathbf{\mathbb{Z}_7^2}$ & $\mathbf{[[294
 $Q(2,2,1,0)$ & $[1,1,9,9]$ & $\mathbb{Z}_9^2$ & $[[486, 6, \le 17]]$ & $17$ & $\le 0.5947$ & $10$ (search) & $243$ ($6/6$) \\
 $Q(2,2,1,1)$ & $[1,2,5,10]$ & $\mathbb{Z}_{10}^2$ & $[[600, 6, \le 18]]$ & $18$ & $\le 0.5400$ & $12$ (search) & $300$ ($6/6$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 % ==============================================================================
@@ -189,6 +191,7 @@ Crucially, a single-temperature snapshot cannot by itself distinguish a true act
 \centering
 \caption{Uncensored C++20 Davies thermal-bath KMC ($64$ trajectories/code, $0$ censored everywhere, identical $w_S=6, \text{deg}=4, J=1$ for all toric/quaternion codes). Left: equal-time survival at $\beta = 1.40$ up to $t = 10^8$ with exact two-sided Fisher $p$-values vs.\ 4D-Cubic-$L3$ at $t^*=5\times 10^6$. Right: five-temperature Arrhenius fits ($\beta \in [1.05, 1.45]$; $4$ temperatures $\beta \le 1.35$ for $Q(2,2,1,1)$) confirming barrier-driven scaling.}
 \label{tab:kmc}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
 Code & $n$ & $2J\cdot\text{Bar}$ & $t^*=5\times 10^6$ ($\beta{=}1.4$) & $t^*=10^8$ & Fisher $p$ ($t^*=5\times 10^6$) & $\Delta E_{\text{eff}}$ (Arrhenius) & $\frac{\Delta E_{\text{eff}}}{2J\cdot\text{Bar}}$ & $R^2$ \\
@@ -200,7 +203,8 @@ $\mathbf{Q(2,1,1,1)}$ & \textbf{294} & $\mathbf{20}$ & $\mathbf{45/64}$ ($\mathb
 $\mathbf{Q(2,2,1,0)}$ & \textbf{486} & $\mathbf{20}$ & $\mathbf{52/64}$ ($\mathbf{81.2\%}$) & $1/64$ & $\mathbf{2.64\times 10^{-21}}$ & $\mathbf{23.97 \pm 0.76}$ & $1.198$ & $\mathbf{0.9970}$ \\
 $\mathbf{Q(2,2,1,1)}$ & \textbf{600} & $\mathbf{24}$ & $\mathbf{62/64}$ ($\mathbf{96.9\%}$) & $\mathbf{40/64}$ & $\mathbf{3.40\times 10^{-31}}$ & $\mathbf{30.29 \pm 0.64}$ & $1.262$ & $\mathbf{0.9991}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 % ==============================================================================
@@ -234,6 +238,7 @@ To contextualize $Q(2,1,1,1) = [[294,6,15^*]]$ honestly against leading active Q
 \centering
 \caption{Competitive architectural positioning of $Q(2,1,1,1)$ against rotated Surface Code $d=15$, Microsoft 4D Hadamard, and IBM Gross bivariate bicycle codes at comparable footprint or logical capacity.}
 \label{tab:positioning}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
 Architecture & Data $n$ & Total Qubits & Logical $k$ & Dist.\ $d$ & $w_S$ & $D_{\text{CX}}$ & Single-Shot & Native Depth-1 Gates & Thermal Barrier \\
@@ -243,7 +248,8 @@ $2\times$ IBM Gross~\cite{Bravyi2024} & $288$ & $576$ & $\mathbf{24}$ & $12$ & $
 MS 4D Hadamard~\cite{Aasen2025} & $96$ & $224$ & $6$ & $8^*$ & $6$ & $8$ & Yes ($w_M{=}8$) & \texttt{Fold-H}, \texttt{Fold-CZ} ($6/6$) & $\text{Bar}=8$ \\
 $\mathbf{Q(2,1,1,1)}$ \textbf{(this work)} & $\mathbf{294}$ & $\mathbf{686}$ & $6$ & $\mathbf{15^*}$ & $6$ & $8$ & \textbf{Yes} ($w_M{=}8$) & \textbf{\texttt{Fold-H}, \texttt{Fold-CZ} ($6/6$)} & $\mathbf{\text{Bar}=10}$ ($T_c>0$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 \subsection{Ghost-Spot-Free Sheared $7\times 7$ AOD Compiler}
@@ -284,6 +290,7 @@ Syntax-verified OpenQASM~3.0 circuits ($1{,}152$ CX gates per 2-round memory blo
 \centering
 \caption{20,000-block bilateral memory-idling crossover audit for $Q(1,1,1,0) = [[54,6,6^*]]$ ($p_{2Q} = 10^{-3}$, $p_{1Q} = 5\times 10^{-5}$, $p_{\text{MR}} = 10^{-3}$, $R = 6$, \texttt{BpLsdDecoder}). Unflagged $72\,$q ($d_{\text{circ}} = 3/3$) collapses to $\varepsilon_L = 3.10\times 10^{-3}$ ($0.3\times$ BE). Gains report $p_{2Q}/\varepsilon_L$.}
 \label{tab:helios}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Schedule ($d_{\text{circ}}$, idle ops/rd) & $p_{\text{idle}} = 5\times 10^{-5}$ & $p_{\text{idle}} = 10^{-4}$ & $p_{\text{idle}} = 2.5\times 10^{-4}$ & $p_{\text{idle}} = 5\times 10^{-4}$ & $p_{\text{idle}} = 10^{-3}$ & $p_{\text{idle}} = 1.5\times 10^{-3}$ \\
@@ -292,7 +299,8 @@ Schedule ($d_{\text{circ}}$, idle ops/rd) & $p_{\text{idle}} = 5\times 10^{-5}$ 
 \textbf{\texttt{1-Flagged-90q}} ($6/6$, $8\times$, \textbf{fits $98\,$q}) & $\mathbf{3.89\times 10^{-5}}$ ($\mathbf{25.7\times}$) & $\mathbf{5.56\times 10^{-5}}$ ($\mathbf{18.0\times}$) & $\mathbf{5.14\times 10^{-5}}$ ($\mathbf{19.4\times}$) & $\mathbf{7.37\times 10^{-5}}$ ($\mathbf{13.6\times}$) & $\mathbf{2.04\times 10^{-4}}$ ($\mathbf{4.9\times}$) & $\mathbf{2.89\times 10^{-4}}$ ($\mathbf{3.5\times}$) \\
 \texttt{1-Flagged-72q} ($6/6$, $16\times$, $26$ spare) & $4.73\times 10^{-5}$ ($21.2\times$) & $6.26\times 10^{-5}$ ($16.0\times$) & $8.90\times 10^{-5}$ ($11.2\times$) & $1.71\times 10^{-4}$ ($5.8\times$) & $4.82\times 10^{-4}$ ($2.1\times$) & $1.07\times 10^{-3}$ ($0.94\times$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 % ==============================================================================

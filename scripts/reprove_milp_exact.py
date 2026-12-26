@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import multiprocessing as mp
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -222,7 +223,7 @@ def certify_code_live(n_code: int, workers: int = 6, time_limit: float = 120.0, 
 
     results = []
     if workers > 1 and n_code >= 216:
-        with ProcessPoolExecutor(max_workers=workers) as ex:
+        with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn")) as ex:
             for fut in as_completed([ex.submit(_solve_milp_subproblem, job) for job in jobs]):
                 r = fut.result()
                 results.append(r)
