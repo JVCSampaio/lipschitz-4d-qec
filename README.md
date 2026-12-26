@@ -24,7 +24,7 @@ Building directly on 4D rotated HNF toric lattice codes introduced for active QE
 | `4D-Quat(2,2,1,0)` | `[1,1,9,9]` | $\mathbb{Z}_9^2$ | `[[486, 6, ≤17]]` | `≤0.5947` | `10` *(search)* | Same $n=486$ as `4D-Cubic-L3` |
 | `4D-Quat(2,2,1,1)` | `[1,2,5,10]` | $\mathbb{Z}_{10}^2$ | `[[600, 6, ≤18]]` | `≤0.5400` | `12` *(search)* | Explicit SNF $\mathbb{Z}_{10}\times\mathbb{Z}_{10}$ |
 
-- **Why exact $\mathbb{F}_2$ MILP is mandatory:** `4D-Quat(1,1,1,0)` has minimum fundamental bivector $\ell_1$-area `7`, yet exact $\mathbb{F}_2$ distance $d = 6^*$. Our exact MILP proof rules out any hidden $\mathbb{F}_2$ cycle of weight $\le 14$ in `4D-Quat(2,1,1,1)`, proving $d_X = d_Z = 15^*$, $d^2/n = 225/294 = 0.765306 > 2/3$ ($+14.8\%$, $k d^2/n = 4.592$ vs.\ $4.000$ for Microsoft 4D Hadamard, capturing $99.45\%$ of the continuous envelope supremum $1 + 2/\sqrt{3}$).
+- **Why exact $\mathbb{F}_2$ MILP is mandatory:** `4D-Quat(1,1,1,0)` has minimum fundamental bivector $\ell_1$-area `7`, yet exact $\mathbb{F}_2$ distance $d = 6^*$. Our exact MILP proof rules out any hidden $\mathbb{F}_2$ cycle of weight $\le 14$ in `4D-Quat(2,1,1,1)`, proving $d_X = d_Z = 15^*$, $d^2/n = 225/294 = 0.765306 > 2/3$ ($+14.8\%$, $k d^2/n = 4.592$ vs.\ $4.000$ for Microsoft 4D Hadamard, capturing $98.90\%$ of the continuous $d^2/n$ envelope supremum $(1 + 2/\sqrt{3})^2 / 6$ ($99.45\%$ in $d/\sqrt{n}$)).
 
 ### 2. Uncensored Native C++20 Davies Thermal Bath KMC up to $t = 10^8$ (`β = 1.40, J = 1.0`)
 Executed with `cpp/davies_kmc_fast.cpp` (6-thread $O(1)$-bucketed Gillespie KMC, **0 step-censored trajectories across all 9 codes × 64 runs up to $t = 10^8$**) and audited with **`BP+OSD-CS10`** (**0/35 readout rescues** — proving pure thermal decay with zero decoder artifacts):
