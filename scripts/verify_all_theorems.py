@@ -87,8 +87,13 @@ def main():
         codes[q] = c
         print(f"  [OK] 4D-Quat{q}: [[{c['n']:3d}, {c['k']}]] | SNF={c['snf_diag']} | w_S=6, deg=4, w_M=8, c4=0 | Hodge d_X==d_Z | ||c1^c2||_1={l1_a}")
 
-    # 2. Verify Exact MILP Distance Certificates (Q(2,1,1,0) = 12*, Q(2,1,1,1) = 15*)
-    print("\n[2] EXACT MILP DISTANCE CERTIFICATES AUDIT:")
+    # 2. Live MILP Re-Certification (54, 96) + Stored MILP Log Audit (216, 294)
+    print("\n[2] LIVE MILP RE-CERTIFICATION (n=54, 96) & STORED MILP LOG AUDIT (n=216, 294):")
+    from reprove_milp_exact import certify_code_live
+    certify_code_live(54, workers=1, time_limit=30.0, verbose=True)
+    certify_code_live(96, workers=1, time_limit=30.0, verbose=True)
+    print("  [NOTE] For full live from-scratch MILP re-certification of n=216 & n=294 (~37s, zero JSONs), run:")
+    print("         python scripts/reprove_milp_exact.py --codes all")
     with open(os.path.join(DATA, "lab15a_milp_barrier.json")) as f:
         d15a = json.load(f)
     with open(os.path.join(DATA, "lab15a2_exact_certs.json")) as f:
@@ -129,8 +134,8 @@ def main():
     assert bar_cub3 == 8, f"Expected exact barrier 8 on Cubic-L3, got {bar_cub3}"
     print(f"  [OK] 4D-Cubic-L3 wt=9 logical: EXACT Subset-DP minimax barrier = {bar_cub3} (2*3 + 2 corner penalty!) | E(t)={prof_cub3}")
 
-    # 4. Verify Uncensored C++ Davies KMC JSON + Recompute Equal-Time Fisher Exact p-values Independently!
-    print("\n[4] UNCENSORED C++ DAVIES KMC & INDEPENDENT EQUAL-TIME FISHER p-VALUE AUDIT:")
+    # 4. Audit Stored Uncensored C++ Davies KMC JSON + Recompute Equal-Time Fisher Exact p-values!
+    print("\n[4] [STORED DATA AUDIT] UNCENSORED C++ DAVIES KMC & INDEPENDENT EQUAL-TIME FISHER p-VALUES:")
     with open(os.path.join(DATA, "lab15c_uncensored_kmc.json")) as f:
         kmc = json.load(f)
     b14 = kmc["beta_1.40"]

@@ -1,6 +1,6 @@
 # `lipschitz-4d-qec` (v0.2.0)
 
-**4D Lipschitz Quaternion Toric Codes: Exact Breaking of the $d^2/n = 2/3$ Ratio, 5-Temperature Arrhenius Thermal Self-Correction, High-Statistics Active Thresholds, and Hardware-Ready Compilers**
+**4D Lipschitz Quaternion Toric Codes: Exceeding the $d^2/n = 2/3$ Hadamard Benchmark, 5-Temperature Arrhenius Thermal Stability, High-Statistics Active Thresholds, and Hardware-Aware Compilers**
 
 [![CI](https://github.com/JVCSampaio/lipschitz-4d-qec/actions/workflows/ci.yml/badge.svg)](https://github.com/JVCSampaio/lipschitz-4d-qec/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -9,10 +9,10 @@
 
 ## Core Verified Results (All Independently Reproducible)
 
-Every code in the 4D Lipschitz quaternion family $\mathbb{T}^4_q = \mathbb{Z}^4 / M(q)\mathbb{Z}^4$ ($q = a + bi + cj + dk \in \mathbb{H}(\mathbb{Z})$) preserves the **exact local geometry** of the standard 4D cubic toric code — stabilizer weight $w_S = 6$, qubit degree $\text{deg} = 4$, bilateral metacheck weight $w_M = 8$, zero Tanner-graph 4-cycles ($c_4 = 0$), exact Hodge self-duality $H_Z \cong H_X \implies d_X = d_Z$, and exact **Depth-1 transversal `Fold-H` and full-rank `6/6` `Fold-CZ` logical gates** (`0` fixed points) — while achieving true homothetic asymptotic self-correction $\Delta E^\ddagger(s \cdot q) \propto s = \Theta(n^{1/4}) \to \infty$ at **identical 6-body local check weight ($w_S = 6$)** over the standard 4D cubic toric Hamiltonian.
+Every code in the 4D Lipschitz quaternion family $\mathbb{T}^4_q = \mathbb{Z}^4 / M(q)\mathbb{Z}^4$ ($q = a + bi + cj + dk \in \mathbb{H}(\mathbb{Z})$) preserves the **exact local geometry** of the standard 4D cubic toric code — stabilizer weight $w_S = 6$, qubit degree $\text{deg} = 4$, bilateral metacheck weight $w_M = 8$, zero Tanner-graph 4-cycles ($c_4 = 0$), exact Hodge self-duality $H_Z \cong H_X \implies d_X = d_Z$, and exact **Depth-1 transversal `Fold-H` and full-rank `6/6` `Fold-CZ` logical gates** (`0` fixed points) — while achieving homothetic energy-barrier scaling $\Delta E^\ddagger(s \cdot q) \propto s = \Theta(n^{1/4}) \to \infty$ at **identical 6-body local check weight ($w_S = 6$)** over the standard 4D cubic toric Hamiltonian.
 
-### 1. Exact MILP Distance Theorems & Breaking the Microsoft $d^2/n = 2/3$ Ceiling
-Building directly on 4D rotated HNF toric lattice codes introduced for active QEC by Aasen, Hastings, Kliuchnikov *et al.* (`arXiv:2506.15130`, whose benchmark `[[96, 6, 8*]]` corresponds to $q = 1+i+j+k$ with $d^2/n = 2/3$), we prove via symmetry-broken exact HiGHS integer programming (`36/36` subproblems) and exact Hodge self-duality:
+### 1. Live MILP Distance Certificates & Exceeding the Microsoft $d^2/n = 2/3$ Benchmark
+Building directly on 4D rotated HNF toric lattice codes introduced for active QEC by Aasen, Hastings, Kliuchnikov *et al.* (`arXiv:2506.15130`, whose benchmark `[[96, 6, 8*]]` corresponds to $q = 1+i+j+k$ with $d^2/n = 2/3$), our standalone live solver (`scripts/reprove_milp_exact.py`, reading **zero** stored JSON files) certifies from scratch via symmetry-broken HiGHS MILP (`36/36` subproblems per code, `37s` total across all four certified codes on 6 cores) and exact Hodge self-duality:
 
 | Code (`w_S=6, deg=4, w_M=8, c4=0`) | HNF | SNF (Exact Group) | Certified Parameters | $d^2/n$ | Exact Subset-DP Barrier | Depth-1 Fold-CZ Pairs (`rank=6/6`) | Status |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -26,8 +26,8 @@ Building directly on 4D rotated HNF toric lattice codes introduced for active QE
 
 - **Why exact $\mathbb{F}_2$ MILP is mandatory:** `4D-Quat(1,1,1,0)` has minimum fundamental bivector $\ell_1$-area `7`, yet exact $\mathbb{F}_2$ distance $d = 6^*$. Our exact MILP proof rules out every hidden $\mathbb{F}_2$ cycle of weight $\le 14$ in `4D-Quat(2,1,1,1)`, proving $d_X = d_Z = 15^*$, $d^2/n = 225/294 = 0.765306 > 2/3$ ($+14.8\%$, $k d^2/n = 4.592$ vs.\ $4.000$ for Microsoft 4D Hadamard), capturing **`98.90%`** of the continuous $d^2/n$ envelope supremum $(1 + 2/\sqrt{3})^2 / 6 = 0.7738$ (`99.45%` in linear $d/\sqrt{n}$).
 
-### 2. Uncensored C++20 Davies Thermal Bath KMC & 5-Temperature Arrhenius Proof
-Executed with `cpp/davies_kmc_fast.cpp` (6-thread $O(1)$-bucketed Gillespie KMC, **0 step-censored trajectories across every temperature and every code**) and audited with **`BP+OSD-CS10`** (**0/35 readout rescues**):
+### 2. Uncensored C++20 Davies Thermal Bath KMC & 5-Temperature Arrhenius Scaling
+Executed with `cpp/davies_kmc_fast.cpp` (6-thread $O(1)$-bucketed Gillespie KMC, **0 step-censored trajectories across every temperature and every code**) and audited with **`BP+OSD-CS10`** (**0/35 readout rescues; no decoder artifacts detected**):
 
 #### A. 5-Temperature Arrhenius Activation-Barrier Fits ($\beta \in \{1.05, 1.15, 1.25, 1.35, 1.45\}$, $64$ traj/pt, $J = 1$, $0$ censored)
 Linear fits of $\ln t_{50}(\beta) = \Delta E_{\text{eff}}\,\beta + c$ prove the lifetime jump is a genuine macroscopic activation-barrier increase — not an entropic prefactor:
@@ -47,7 +47,7 @@ Linear fits of $\ln t_{50}(\beta) = \Delta E_{\text{eff}}\,\beta + c$ prove the 
 - **`Q(2,2,1,0)` (`486q`, exact same $n$!)**: **`52/64` (`81.2%`)** at $t^* = 5\times 10^6$ (Fisher **`p = 2.64e-21`**, `~40×` median lifetime).
 - **`Q(2,2,1,1)` (`600q`, `Bar=12`)**: **`62/64` (`96.9%`)** at $t^* = 5\times 10^6$ (Fisher **`p = 3.40e-31`**) and **`40/64` (`62.5%`)** alive at $t = 10^8$ (`>200×`).
 
-### 3. High-Statistics Active QEC Thresholds & Hardware-Ready Bridges
+### 3. High-Statistics Active QEC Thresholds & Hardware-Aware Bridges
 - **4-Distance Active Threshold Crossings (`d = 6*, 8*, 12*, 15*`, `Depth-8` zero-idle, $R = 6$, `BpLsdDecoder`, `data/lab17b_highstat_thresholds.json`):**
   - **Pure Pauli SD6:** Clean 4-way crossing at **`p_th^Pauli ≈ 0.90%`** (up to `18,000` shots/pt; `Q(2,1,1,1)` reaches `0/6,000` at $p = 0.0035$ and `4/3,600` [`0.11%`] at $p = 0.0045$ vs. `6.07%` for $d=6^*$ and `1.67%` for `MS-96`; zero hook degradation `d_circ = 15/15`).
   - **Heralded Neutral-Atom Erasure `90%`:** Clean 4-way crossing at **`p_th^{90%} ≈ 2.65%`** (`3.0×` threshold lift; `p = 0.016`: `3.54% > 0.96% > 0.13% > 0.08%`).
@@ -64,12 +64,18 @@ Linear fits of $\ln t_{50}(\beta) = \Delta E_{\text{eff}}\,\beta + c$ prove the 
 
 ---
 
-## Quick Verification (< 25 seconds)
+## Quick Verification & Live From-Scratch MILP Re-Certification
+
+**Transparent separation of verification layers:**
+1. **Live algebraic, circuit & QASM verification (<15s):** `pytest` and `scripts/verify_all_theorems.py` recompute from scratch all quaternion identities, SNF, $c_4=0$, Hodge self-duality, Depth-1 `Fold-H`/`Fold-CZ`, Subset-DP barrier on `4D-Cubic-L3`, `p=0` Stim determinism, sheared-AOD chromatic waves, OpenQASM 3.0 bounds, and live MILP proofs of `Q(1,1,1,0)` and `Q(1,1,1,1)`.
+2. **Live from-scratch HiGHS MILP distance re-certification (~37s on 6 cores, ZERO JSONs read):** `scripts/reprove_milp_exact.py --codes all` independently re-solves all `144/144` symmetry-broken MILP subproblems (`36/36` each for `[[54,6,6*]]`, `[[96,6,8*]]`, `[[216,6,12*]]`, and `[[294,6,15*]]`) directly from `M(q)`.
+3. **Stored Monte Carlo / KMC dataset audit (`data/*.json`):** Uncensored C++20 Davies KMC trajectories, 5-temperature Arrhenius fits, 4-distance active Stim threshold crossings, and 20,000-block Helios idling sweeps are archived as raw JSON datasets audited by `scripts/verify_all_theorems.py` and plotted by `scripts/generate_figures.py`.
 
 ```bash
 pip install -e ".[dev]"
 python -m pytest -v tests/test_lipschitz_suite.py
 python scripts/verify_all_theorems.py
+python scripts/reprove_milp_exact.py --codes all
 python scripts/generate_figures.py
 ```
 

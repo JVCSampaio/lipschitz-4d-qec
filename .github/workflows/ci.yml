@@ -25,3 +25,4 @@ jobs:
         run: |
           python -m pytest -v tests/test_lipschitz_suite.py
           python scripts/verify_all_theorems.py
+          python scripts/reprove_milp_exact.py --codes all --workers 2
