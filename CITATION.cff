@@ -16,5 +16,5 @@ keywords:
   - neutral-atom AOD routing
   - heralded erasure
   - flag-qubit MCMR
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-12-26"

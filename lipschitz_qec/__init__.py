@@ -10,6 +10,7 @@ from .algebra import (
     build_lattice_quotient_group,
     build_4d_toric_quotient,
     verify_hodge_self_duality,
+    verify_depth1_fold_gates,
     count_4_cycles,
 )
 from .barriers import exact_subset_dp_barrier
@@ -27,4 +28,4 @@ from .aod_compiler import (
     shuttling_time_us,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -317,3 +317,48 @@ def verify_hodge_self_duality(code: dict) -> bool:
     rows_z = {r.tobytes() for r in HZ_perm}
     rows_x = {r.tobytes() for r in code["H_X"]}
     return (rows_z == rows_x) and (len(rows_z) == code["H_Z"].shape[0])
+
+
+def verify_depth1_fold_gates(code: dict) -> dict:
+    """
+    Verify exact Depth-1 transversal Hodge Fold-H and full-rank Fold-CZ via J: (s, u) -> (5 - s, -u).
+    Guarantees 0 fixed points (3*N disjoint physical pairs) and computes the exact 6x6 logical CZ matrix.
+    """
+    N, n = code["N"], code["n"]
+    smaps, imaps = code["step_maps"], code["inv_maps"]
+    inv_u = np.full(N, -1, dtype=np.int32)
+    inv_u[0] = 0
+    queue = [0]
+    head = 0
+    while head < len(queue):
+        u = queue[head]
+        head += 1
+        for ax in range(4):
+            v = int(smaps[ax][u])
+            if inv_u[v] == -1:
+                inv_u[v] = int(imaps[ax][inv_u[u]])
+                queue.append(v)
+    J = np.zeros(n, dtype=np.int32)
+    for s in range(6):
+        for u in range(N):
+            J[s * N + u] = (5 - s) * N + int(inv_u[u])
+    assert np.all(J[J] == np.arange(n)) and np.all(J != np.arange(n))
+
+    HX, HZ, LX = code["H_X"], code["H_Z"], code["L_X"]
+    R_Z, _ = gf2_rref(HZ)
+    rank_Z = R_Z.shape[0]
+    assert gf2_rref(np.vstack([R_Z, HX[:, J]]))[0].shape[0] == rank_Z
+
+    Gamma = np.zeros((6, 6), dtype=np.uint8)
+    for i in range(6):
+        z_img = LX[i, J]
+        for j in range(6):
+            Gamma[i, j] = int(np.dot(LX[j].astype(np.int32), z_img.astype(np.int32)) & 1)
+    assert np.array_equal(Gamma, Gamma.T)
+    return {
+        "n_pairs": n // 2,
+        "fold_H_exact": True,
+        "fold_CZ_exact": True,
+        "logical_CZ_rank": int(gf2_rref(Gamma)[0].shape[0]),
+        "diag_S_count": int(np.sum(np.diag(Gamma))),
+    }

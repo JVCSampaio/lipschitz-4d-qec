@@ -12,6 +12,7 @@ from lipschitz_qec.algebra import (
     quaternion_l1_bivector_area,
     build_4d_toric_quotient,
     verify_hodge_self_duality,
+    verify_depth1_fold_gates,
 )
 from lipschitz_qec.barriers import exact_subset_dp_barrier
 from lipschitz_qec.circuits import build_depth8_memory_circuit, build_flagged_mcmr_baby_koszul
@@ -122,3 +123,36 @@ def test_milp_certificate_integrity():
     assert sum(1 for r in d15a["res_294"] if r["sec_s"] >= 1 and r["status"] == "PROVEN_INFEASIBLE") == 30
     assert d15a3["proved_duals"] == [0, 1, 2, 3, 4, 5]
     assert len(d15a3["witnesses"]) == 0
+
+
+def test_depth1_transversal_fold_gates():
+    for q in [(1, 1, 1, 0), (1, 1, 1, 1), (2, 1, 1, 0), (2, 1, 1, 1)]:
+        c = build_4d_toric_quotient(quaternion_mat(*q))
+        fg = verify_depth1_fold_gates(c)
+        assert fg["fold_H_exact"] and fg["fold_CZ_exact"]
+        assert fg["logical_CZ_rank"] == 6 and fg["diag_S_count"] == 0
+
+
+def test_arrhenius_and_helios_idling_data():
+    with open(os.path.join(ROOT, "data", "lab17a_arrhenius_kmc.json")) as f:
+        arr = json.load(f)
+    for nm, r in arr.items():
+        assert r["r_squared"] > 0.995
+        assert all(pt["censored"] == 0 for pt in r["points"])
+    assert arr["Q(2,1,1,1) [[294,6,15*]]"]["arrhenius_slope"] > arr["4D-Cubic-L3 [[486,6,9*]]"]["arrhenius_slope"] + 3.0
+    with open(os.path.join(ROOT, "data", "lab17c_helios_idling_and_foldgates.json")) as f:
+        hc = json.load(f)
+    assert hc["helios_idling_sweep"]["pid_0.00010"]["Flagged-90q"]["gain_vs_p2q"] > 15.0
+    assert hc["helios_idling_sweep"]["pid_0.00010"]["Parallel-126q"]["gain_vs_p2q"] > 70.0
+
+
+def test_active_threshold_crossings_data():
+    with open(os.path.join(ROOT, "data", "lab17b_highstat_thresholds.json")) as f:
+        th = json.load(f)
+    for sec, p_lo, p_hi in [("pauli_sd6", 0.0045, 0.0095), ("erasure_90", 0.016, 0.028), ("erasure_98", 0.024, 0.048)]:
+        lo_vals = [next(r["p_blk"] for r in th[sec][nm] if abs(r["p"] - p_lo) < 1e-6)
+                   for nm in ["Q(1,1,1,0) [[54,6,6*]]", "MS Q(1,1,1,1) [[96,6,8*]]", "Q(2,1,1,0) [[216,6,12*]]", "Q(2,1,1,1) [[294,6,15*]]"]]
+        hi_vals = [next(r["p_blk"] for r in th[sec][nm] if abs(r["p"] - p_hi) < 1e-6)
+                   for nm in ["Q(1,1,1,0) [[54,6,6*]]", "MS Q(1,1,1,1) [[96,6,8*]]", "Q(2,1,1,0) [[216,6,12*]]", "Q(2,1,1,1) [[294,6,15*]]"]]
+        assert lo_vals[0] > lo_vals[1] > lo_vals[2] >= lo_vals[3]
+        assert hi_vals[3] > hi_vals[0]
