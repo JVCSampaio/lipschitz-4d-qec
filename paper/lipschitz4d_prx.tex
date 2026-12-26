@@ -1,0 +1,353 @@
+\documentclass[aps,prx,twocolumn,superscriptaddress,longbibliography,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{4D Lipschitz Quaternion Toric Codes: Breaking the $d^2/n = 2/3$ Ratio, Uncensored Weight-6 Thermal Self-Correction, and Hardware-Ready Compilers}
+
+\author{Jo\~ao Vitor Sampaio}
+\email{costa.sampaio163@gmail.com}
+\affiliation{Independent Researcher, Brazil}
+
+\date{\today}
+
+\begin{abstract}
+Four-dimensional (4D) toric codes combine constant-weight check operators ($w_S = 6$), bilateral single-shot metachecks ($w_M = 8$), and macroscopic thermal energy barriers, yet standard hypercubic lattices suffer severe finite-size overhead ($d^2/n = 1/6$ for $k=6$ logical qubits). Building on rotated 4D Hermite-normal-form (HNF) toric codes introduced for active quantum error correction (QEC) by Aasen \textit{et al.}~[\href{https://arxiv.org/abs/2506.15130}{arXiv:2506.15130}], whose benchmark $[[96,6,8]]$ code achieves $d^2/n = 2/3$, we investigate the algebraic family of \textit{4D Lipschitz quaternion toric quotients} $\mathbb{T}^4_q = \mathbb{Z}^4 / M(q)\mathbb{Z}^4$ for integer quaternions $q = a + bi + cj + dk \in \mathbb{H}(\mathbb{Z})$. Every instance preserves exact 4D cubic local geometry ($w_S = 6$, qubit degree $4$, $w_M = 8$, girth $>4$), exact Hodge self-duality ($d_X = d_Z$), and true homothetic asymptotic self-correction $\Delta E^\ddagger(s \cdot q) \propto s = \Theta(n^{1/4}) \to \infty$ with zero perturbative-gadget weight penalty. We derive a closed-form $\ell_1$-area formula for fundamental quaternion bivectors, demonstrate via $q = 1+i+j$ (bivector area $7$, exact $\mathbb{F}_2$ distance $6^*$) why exact $\mathbb{F}_2$ certification is indispensable, and prove via symmetry-broken mixed-integer linear programming (MILP) that $Q(2,1,1,0) = [[216, 6, 12^*]]$ and $Q(2,1,1,1) = [[294, 6, 15^*]]$ with $d^2/n = 225/294 = 0.7653 > 2/3$, capturing $99.45\%$ of the continuous envelope supremum $(1+2/\sqrt{3})^2/6$. Using exact bitmask subset dynamic programming over all $w!$ logical flip permutations, we resolve the $+2$ corner penalty in the 4D cubic toric code ($\Delta E_{\text{exact}} = 8$ vs.\ $10$ for $Q(2,1,1,1)$). Native multi-threaded C++20 continuous-time Davies thermal-bath kinetic Monte Carlo up to $t = 10^8$ with zero step-censoring and $\text{BP+OSD-CS10}$ readout verification ($0/35$ decoder rescues) demonstrates ${\sim}20\times$ longer passive memory lifetime than the 486-qubit 4D cubic code using $39.5\%$ fewer qubits ($294$ qubits, equal-time Fisher $p = 1.38 \times 10^{-16}$), ${\sim}40\times$ longer at identical $n = 486$ ($Q(2,2,1,0)$, $p = 2.64 \times 10^{-21}$), and $>200\times$ longer at $600$ qubits ($Q(2,2,1,1)$, $t_{50} > 10^8$, $p = 3.40 \times 10^{-31}$). Finally, we close three hardware bridges for 2026--2027 processors: (i)~an exact non-crossing acousto-optic deflector (AOD) compiler on orthogonally sheared $7 \times 7$ sectors proving zero wave/time overhead versus square grids while eliminating $15.38 \to 0.00$ ghost-spot collisions, (ii)~neutral-atom heralded erasure simulations lifting the effective threshold above $2.5\%$ ($0/600$ failures for $Q(2,1,1,1)$ at $p_{\text{tot}} = 0.025$), and (iii)~a 1-flagged mid-circuit-measurement-and-reset (MCMR) $[[54,6,6^*]]$ experiment in $72$--$90$ physical qubits (OpenQASM~3.0 ready for 98-qubit trapped-ion hardware) that restores $d_{\text{circ}} = 6/6$, outperforming unflagged 126-qubit parallel extraction by $12\times$ and achieving $20.6\times$ below break-even.
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Quantum error correction (QEC) faces two intertwined architectural challenges: minimizing physical qubit and circuit overhead in active fault-tolerant memories, and understanding whether passive, thermally self-correcting quantum memories can be realized at realistic interaction weights~\cite{Dennis2002,Alicki2010,Brown2016}. The four-dimensional (4D) toric code on a hypercubic lattice $\mathbb{Z}_L^4$ is the canonical model possessing both a nonzero critical temperature $T_c > 0$ for macroscopic thermal self-correction~\cite{Alicki2010} and bilateral metachecks enabling single-shot active QEC~\cite{Bombin2015,Campbell2019}. However, its hypercubic realization encodes $k = 6$ logical qubits in $n = 6L^4$ data qubits with distance $d = L^2$, yielding a steep finite-size penalty $d^2/n = 1/6$: reaching $d = 9$ already requires $n = 486$ data qubits ($1{,}134$ total with ancillas).
+
+Recent breakthroughs in rotated 4D Hermite-normal-form (HNF) lattice quotients by Aasen, Hastings, Kliuchnikov \textit{et al.}~\cite{Aasen2025} demonstrated that tilting the periodic boundary conditions of $\mathbb{Z}^4$ dramatically improves active-QEC efficiency at fixed stabilizer weight $w_S = 6$, highlighted by the 4D Hadamard code $[[96, 6, 8]]$ achieving $d^2/n = 2/3$ ($4\times$ higher than the cubic lattice) and compact $[[54, 6, 6]]$ instances. Independently, higher-weight 4D Abelian multi-cycle and hyperbolic constructions~\cite{Lin2025,Breuckmann2022} trade increased stabilizer weight ($w_S \ge 8$--$10$) for higher logical rate $k/n$, which imposes severe exponential overhead if realized passively via perturbative Hamiltonian gadgets.
+
+In this work, we study a structured sub-family of 4D rotated toric quotients generated by \emph{integer Lipschitz quaternions} $q = a + bi + cj + dk \in \mathbb{H}(\mathbb{Z})$, whose right-multiplication matrices $M(q) \in \mathbb{Z}^{4 \times 4}$ satisfy $M(q)^T M(q) = N(q) I_4$. Our contributions are fourfold, with strict separation between exact mathematical theorems, uncensored numerical simulations, and hardware-level limitations:
+\begin{enumerate}
+    \item \textbf{Exact breaking of the $d^2/n = 2/3$ ratio at $w_S = 6$:} We derive the exact fundamental bivector $\ell_1$-area formula for $M(q)$, prove exact Hodge self-duality ($d_X = d_Z$) across the family, show via $Q(1,1,1,0)$ (bivector area $7$ vs.\ exact $\mathbb{F}_2$ distance $6^*$) why integer-homology area alone does not certify $\mathbb{F}_2$ code distance, and certify via symmetry-broken HiGHS MILP that $Q(2,1,1,0) = [[216,6,12^*]]$ and $Q(2,1,1,1) = [[294,6,15^*]]$ ($d^2/n = 0.765306 > 2/3$, $+14.8\%$).
+    \item \textbf{Uncensored weight-6 passive thermal self-correction:} Because homothetic scaling $s \cdot q$ scales the energy barrier linearly as $\Delta E^\ddagger(s) \propto s = \Theta(n^{1/4}) \to \infty$ at fixed $w_S = 6$, the family retains true asymptotic self-correction ($T_c > 0$) with zero gadget-weight penalty. Using exact bitmask subset dynamic programming (DP) over all $w!$ permutations, we resolve the exact minimax barrier profiles $E(t)$ (proving the $+2$ corner penalty in 4D cubic codes). Native multi-threaded C++20 Davies KMC up to $t = 10^8$ with zero step-censoring and $\text{BP+OSD-CS10}$ readout auditing ($0/35$ rescues) establishes $20\times$--$>200\times$ lifetime gains over the 486-qubit 4D cubic toric code at matched $w_S = 6, \text{deg} = 4, J = 1$.
+    \item \textbf{Active Depth-8 QEC and neutral-atom hardware bridges:} On the universal zero-idle Depth-8 schedule, $Q(2,1,1,1)$ preserves full circuit-level distance $d_{\text{circ}} = 15/15$. Mapping each $\mathbb{Z}_7 \times \mathbb{Z}_7$ sector onto an orthogonally sheared $7 \times 7$ lattice ($\delta = 1.0\,\mu\text{m}$, $d_{\text{atom}} = 7.07\,\mu\text{m}$), our exact 2D crossing-graph chromatic solver ($\chi = \omega$) proves zero extra AOD waves or shuttling time compared to square grids while reducing selective-gate ghost-spot collisions from $15.38 \to 0.00$. Furthermore, heralded neutral-atom erasure conversion ($90\%$--$98\%$) lifts the effective threshold from ${\sim}0.75\%$ (Pauli) above $2.5\%$ ($0/600$ failures at $p_{\text{tot}} = 0.025$ for $Q(2,1,1,1)$).
+    \item \textbf{Near-term 72--90 qubit trapped-ion experiment:} Exposing a fatal sequential-MCMR hook degradation ($d_{\text{circ}} = 3/3$) in unflagged ancilla reuse on $Q(1,1,1,0) = [[54,6,6^*]]$, we introduce a 1-flagged MCMR schedule in $72$ and $90$ physical qubits (fitting 98-qubit trapped-ion hardware today) that restores $d_{\text{circ}} = 6/6$ bilateral, beats unflagged 126-qubit parallel extraction by $12\times$, and reaches $20.6\times$ below break-even with exported OpenQASM~3.0 circuits.
+\end{enumerate}
+
+% ==============================================================================
+\section{Algebraic Construction and Exact Distance Certification}
+\label{sec:algebra}
+
+\subsection{4D Lipschitz Quaternion Quotients}
+
+For any nonzero Lipschitz integer quaternion $q = a + bi + cj + dk \in \mathbb{H}(\mathbb{Z})$ with norm $N(q) = a^2 + b^2 + c^2 + d^2$, right multiplication on $\mathbb{H} \cong \mathbb{R}^4$ is represented by the orthogonal integer lattice matrix
+\begin{equation}
+M(q) = \begin{pmatrix}
+a & -b & -c & -d \\
+b &  a & -d &  c \\
+c &  d &  a & -b \\
+d & -c &  b &  a
+\end{pmatrix}, \qquad M(q)^T M(q) = N(q) I_4,
+\label{eq:quat_mat}
+\end{equation}
+with $\det M(q) = N(q)^2$. Defining the finite Abelian quotient group $G_q = \mathbb{Z}^4 / M(q)\mathbb{Z}^4$ of order $|G_q| = N(q)^2$, the standard 4D hypercubic cell complex on the quotient 4-torus $\mathbb{T}^4_q = \mathbb{R}^4 / M(q)\mathbb{Z}^4$ yields a 5-term chain complex
+\begin{equation}
+C_4 \xrightarrow{\partial_4} C_3 \xrightarrow{\partial_3} C_2 \xrightarrow{\partial_2} C_1 \xrightarrow{\partial_1} C_0
+\end{equation}
+over $\mathbb{F}_2[G_q]$, placing $n = 6 N(q)^2$ data qubits on 2-cells ($C_2$), $m_Z = m_X = 4N(q)^2$ weight-6 checks on 1-cells and 3-cells ($H_Z = \partial_2$, $H_X = \partial_3^T$), and $N(q)^2$ weight-8 bilateral metachecks on 0-cells and 4-cells ($M_Z = \partial_1$, $M_X = \partial_4^T$).
+
+\begin{proposition}[Exact Hodge Self-Duality and Local Invariants]
+For every Lipschitz quaternion $q \in \mathbb{H}(\mathbb{Z})$ with $\ell_1$-systole $\operatorname{sys}_1(M(q)\mathbb{Z}^4) \ge 3$, the code $\mathcal{Q}(q)$ has $k = 6$, $w_S = 6$, qubit degree $4$, $w_M = 8$, zero Tanner-graph 4-cycles ($c_4 = 0$), and satisfies an exact permutation isomorphism $P_{\mathrm{row}} H_Z P_{\mathrm{col}} = H_X$ induced by the Hodge involution $J:(s, u) \mapsto (5 - s, -u)$ on sectors $s \in \{0,\dots,5\}$ and group elements $u \in G_q$. Consequently, $d_X = d_Z$ identically.
+\end{proposition}
+
+Notice that $q = (1,1,1,1)$ recovers the Microsoft 4D Hadamard matrix $M(1,1,1,1)$ with $N(q)=4$, $n = 96$, and Smith Normal Form (SNF) $\mathbb{Z}_2^2 \times \mathbb{Z}_4$, while $q = (1,1,1,0)$ yields the $[[54,6,6^*]]$ quotient with SNF $\mathbb{Z}_3^2$~\cite{Aasen2025}.
+
+\subsection{Fundamental Bivector $\ell_1$-Area and Exact $\mathbb{F}_2$ MILP Proofs}
+
+Because $M(q) = \sqrt{N(q)}\, R(q)$ is a scaled Euclidean rotation, the six fundamental 2-planes spanned by column pairs $c_i \wedge c_j \in \bigwedge^2 \mathbb{Z}^4$ determine integer 2-cycles on $\mathbb{T}^4_q$. Direct evaluation of the six $2 \times 2$ minors of Eq.~\eqref{eq:quat_mat} yields exact closed-form $\ell_1$-areas (plaquette counts over $\mathbb{Z}$), partitioned into three Hodge-dual pairs:
+\begin{align}
+\|c_0 \wedge c_1\|_1 = \|c_2 \wedge c_3\|_1 &= N(q) + 2|ad + bc| + 2|bd - ac|, \nonumber \\
+\|c_0 \wedge c_2\|_1 = \|c_1 \wedge c_3\|_1 &= N(q) + 2|ac + bd| + 2|ad - bc|, \nonumber \\
+\|c_0 \wedge c_3\|_1 = \|c_1 \wedge c_2\|_1 &= N(q) + 2|ab + cd| + 2|ac - bd|.
+\label{eq:bivector}
+\end{align}
+Along the symmetric ray $q(t) = (t, 1, 1, 1)$ ($t > 0$), all six fundamental bivectors share the identical $\ell_1$-area $A(t) = t^2 + 4t + 3$, giving normalized ratio
+\begin{equation}
+\frac{A(t)^2}{6 N(t)^2} = \frac{1}{6}\left(1 + \frac{4t}{t^2 + 3}\right)^2.
+\label{eq:envelope}
+\end{equation}
+Equation~\eqref{eq:envelope} is uniquely maximized at $t = \sqrt{3}$, attaining continuous supremum $(1 + 2/\sqrt{3})^2 / 6 \approx 0.7738$ [Fig.~\ref{fig:fig1}(a)]. The closest integer $t = 2$ gives $Q(2,1,1,1)$ with $N = 7$, $n = 6 \times 49 = 294$, SNF $\mathbb{Z}_7 \times \mathbb{Z}_7$, and $A(2) = 15$, capturing $99.45\%$ of the continuous supremum at $225/294 = 0.765306 > 2/3$.
+
+\begin{remark}[Why Exact $\mathbb{F}_2$ Certification Is Indispensable]
+Equation~\eqref{eq:bivector} computes the $\ell_1$-area of \emph{fundamental} $\mathbb{Z}$-bivectors, not automatically the minimum Hamming weight over $\mathbb{F}_2$. Indeed, for $Q(1,1,1,0)$ ($n=54$), all six fundamental bivectors have $\ell_1$-area $7$, whereas exact MILP proves $d_{\mathbb{F}_2} = 6^*$ due to a shorter $\mathbb{F}_2$ combination of cycles. Therefore, proving that $Q(2,1,1,1)$ truly breaks $d^2/n = 2/3$ requires ruling out all weight-$\le 14$ logical operators—including non-orientable $\mathbb{F}_2$ 2-cycles—exhaustively.
+\end{remark}
+
+\begin{theorem}[Exact Certified Distances of $Q(2,1,1,0)$ and $Q(2,1,1,1)$]
+\label{thm:milp}
+Over $\mathbb{F}_2$, the 4D Lipschitz quaternion codes satisfy:
+\begin{align}
+Q(2,1,1,0) &= [[216, 6, \mathbf{12^*}]], \quad d^2/n = 2/3, \\
+Q(2,1,1,1) &= [[294, 6, \mathbf{15^*}]], \quad d^2/n = 225/294 = \mathbf{0.765306} > 2/3.
+\end{align}
+\end{theorem}
+
+\begin{proof}[Computational Proof]
+By Proposition~1 ($d_X = d_Z$), it suffices to rule out any $x \in \ker(H_Z) \setminus \operatorname{im}(H_X^T)$ of Hamming weight $\le d - 1$. Every nonzero $x$ has a lexicographically first active sector $s \in \{0,\dots,5\}$; by exact transitive $G_q$ translation symmetry within sector $s$, we impose the symmetry-breaking constraints $x_{0,\dots,s|G_q|-1} = 0$ and $x_{s|G_q|} = 1$, coupled with parity checks $H_Z x - 2k = 0$ and dual logical overlap $L_Z^{(j)} \cdot x - 2\ell = 1$ ($j \in \{0,\dots,5\}$) in HiGHS MILP.
+For $Q(2,1,1,0)$ ($|G_q| = 36$, wt $\le 11$), all $36/36$ subproblems are certified \texttt{PROVEN\_INFEASIBLE}, matching an explicit weight-12 witness.
+For $Q(2,1,1,1)$ ($|G_q| = 49$, wt $\le 14$), all $30/30$ subproblems with $s \in \{1,\dots,5\}$ are certified \texttt{PROVEN\_INFEASIBLE} ($0.57$--$14.6\,$s each), forcing any weight-$\le 14$ logical to be supported in sector $0$ ($x_0 = 1$). Replacing dense RREF duals (weights $28$--$49$) by a verified 6-dimensional sparse dual basis $L_{Z,\min}$ spanning the identical cohomology $\ker(H_X)/\operatorname{im}(H_Z^T)$ (weights $[15,15,15,15,17,20]$) and adding the four valid parity cuts $\sum_{v \in N(r)\setminus\{0\}} x_v \ge 1$ for checks $r$ incident to qubit $0$, all $6/6$ remaining subproblems ($s=0, j=0,\dots,5$) are certified \texttt{PROVEN\_INFEASIBLE} in $7.65$--$38.29\,$s ($46.2\,$s wall time). Together with explicit verified weight-15 witnesses, $d_X = d_Z = 15^*$ is exact.
+\end{proof}
+
+Table~\ref{tab:family} summarizes the complete certified family alongside exact HNF, SNF, and minimax energy barriers.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_quaternion_d2n_and_barriers.png}
+    \caption{(a)~Continuous normalized squared-distance envelope Eq.~\eqref{eq:envelope} along $q(t)=(t,1,1,1)$ showing $Q(2,1,1,1) = [[294,6,15^*]]$ breaking the Microsoft Hadamard $d^2/n = 2/3$ ceiling ($0.7653$, $99.45\%$ of the continuous supremum at $t=\sqrt{3}$). (b)~Exact bitmask subset-DP minimax energy barrier profiles $E(t)$ over all $w!$ flip orderings at $J=1$, proving the $+2$ corner penalty in 4D-Cubic-$L3$ ($\text{Bar} = 8 = 2\cdot 3 + 2$) and the elevated $\text{Bar} = 10$ plateau of $Q(2,1,1,1)$.}
+    \label{fig:fig1}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Certified 4D Lipschitz quaternion toric family vs.\ the 4D hypercubic toric code ($w_S = 6$, $\text{deg} = 4$, $w_M = 8$, $c_4 = 0$, $d_X = d_Z$ exact across all rows). Asterisks ($^*$) denote exact HiGHS MILP certification. Exact minimax energy barriers are computed over all $w!$ flip permutations via bitmask subset DP (for $w \le 16$).}
+\label{tab:family}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Code & HNF & SNF ($G_q$) & Parameters & $\min\|c_i\wedge c_j\|_1$ & $d^2/n$ & Exact DP Barrier & Status \\
+\midrule
+4D-Cubic-$L3$ & $[3,3,3,3]$ & $\mathbb{Z}_3^4$ & $[[486, 6, 9^*]]$ & $9$ & $0.1667$ & $8$ ($2\cdot 3+2$) & Exact MILP + DP \\
+$Q(1,1,1,0)$ & $[1,1,3,3]$ & $\mathbb{Z}_3^2$ & $[[54, 6, 6^*]]$ & $7$ & $0.6667$ & $6$ & Exact MILP + DP \\
+MS $Q(1,1,1,1)$~\cite{Aasen2025} & $[1,2,2,4]$ & $\mathbb{Z}_2^2 \times \mathbb{Z}_4$ & $[[96, 6, 8^*]]$ & $8$ & $0.6667$ & $8$ & Exact MILP + DP \\
+$Q(2,1,1,0)$ & $[1,1,6,6]$ & $\mathbb{Z}_6^2$ & $[[216, 6, 12^*]]$ & $12$ & $0.6667$ & $8$ & Exact MILP ($36/36$) + DP \\
+$\mathbf{Q(2,1,1,1)}$ & $[1,1,7,7]$ & $\mathbf{\mathbb{Z}_7^2}$ & $\mathbf{[[294, 6, 15^*]]}$ & $\mathbf{15}$ & $\mathbf{0.7653}$ & $\mathbf{10}$ & \textbf{Exact MILP ($36/36$) + DP} \\
+$Q(2,2,1,0)$ & $[1,1,9,9]$ & $\mathbb{Z}_9^2$ & $[[486, 6, \le 17]]$ & $17$ & $\le 0.5947$ & $10$ (search) & Same $n=486$ as Cubic-$L3$ \\
+$Q(2,2,1,1)$ & $[1,2,5,10]$ & $\mathbb{Z}_{10}^2$ & $[[600, 6, \le 18]]$ & $18$ & $\le 0.5400$ & $12$ (search) & Explicit SNF $\mathbb{Z}_{10}^2$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ==============================================================================
+\section{Uncensored Weight-6 Passive Thermal Self-Correction}
+\label{sec:thermal}
+
+\subsection{Asymptotic Scaling and Exact Subset-DP Energy Barriers}
+
+Consider the local stabilizer Hamiltonian $H = -J \sum_{c} S_c^Z - J \sum_{c'} S_{c'}^X$ ($J = 1$) coupled to an Ohmic Davies thermal bath at inverse temperature $\beta = 1/T$, with single-qubit flip transition rates
+\begin{equation}
+\gamma(\Delta E) = \begin{cases}
+\Delta E / (e^{\beta \Delta E} - 1), & \Delta E \neq 0, \\
+1/\beta, & \Delta E = 0.
+\end{cases}
+\end{equation}
+Crucially, unlike 1D cyclic quotient codes whose energy barrier saturates at $O(1)$, homothetic scaling $q_s = s \cdot q$ ($s \in \mathbb{Z}_{>0}$) multiplies every lattice vector by $s$, scaling the 1-systole and energy barrier linearly without increasing stabilizer weight: $\Delta E^\ddagger(s \cdot q) \propto s = \Theta(n^{1/4}) \to \infty$ at fixed $w_S = 6$. For example, $2 \cdot Q(1,1,1,0) = [[864,6,\le 24]]$ doubles the barrier from $6 \to 12$ violated checks.
+
+To eliminate heuristic ordering ambiguity when computing finite-size energy barriers, we solve the exact minimax path problem over all $w!$ permutations of a minimum-weight logical support $S$ via $O(w 2^w)$ bitmask subset DP:
+\begin{equation}
+\Delta E_{\text{exact}}(S) = \min_{\pi \in \operatorname{Sym}(S)} \max_{0 \le t \le w} |H_Z e_{\pi(1\dots t)} \bmod 2|.
+\end{equation}
+For 4D-Cubic-$L3$ ($w=9$), exact DP over all $9! = 362{,}880$ orderings yields $\Delta E_{\text{exact}} = 8$ with profile $E(t) = [0, 4, 6, 6, 8, 8, 6, 6, 4, 0]$, rigorously proving the $+2$ corner penalty above $2\operatorname{sys}_1 = 6$. For $Q(2,1,1,1)$ ($w=15$), exact DP over all $15! \approx 1.3 \times 10^{12}$ orderings certifies $\Delta E_{\text{exact}} = 10$ [Fig.~\ref{fig:fig1}(b)].
+
+\subsection{Uncensored C++20 Gillespie KMC to $t = 10^8$ and Readout Audit}
+
+A common pitfall in thermal KMC benchmarks is step-count censoring, which invalidates equal-time statistical comparisons across codes of differing sizes. We implement a native 6-thread C++20 $O(1)$-bucketed Gillespie engine (\texttt{davies\_kmc\_fast.cpp}) with a $5 \times 10^8$ flip budget per trajectory, simulating $64$ independent trajectories per code across logarithmic equal-time checkpoints up to $t = 10^8$ at $\beta = 1.40$ (and $t = 10^6$ at $\beta = 1.20$) with \textbf{zero step-censored trajectories} (\texttt{cens = 0} everywhere).
+
+To prove that observed failures represent genuine thermal transitions rather than readout-decoder artifacts, every snapshot failing fast $\text{BP+OSD-CS2}$ readout on the $c_4=0$ codes ($n \in \{216, 294, 486\}$) is re-decoded with high-order $\text{BP+OSD-CS10}$ (\texttt{max\_iter=100}). Across both $\beta = 1.20$ and $\beta = 1.40$, $\text{BP+OSD-CS10}$ rescued \textbf{$0 / 35$ failed evaluations} ($0/15, 0/4, 0/10, 0/4$ at $\beta=1.20$; $0/0, 0/1, 0/0, 0/1$ at $\beta=1.40$).
+
+We also include two gap-normalized higher-rate 4D qLDPC baselines—4D-Koszul-$144$ ($[[144,12,8^*]]$, $w_S \in \{6,8\}$, $J_{\text{norm}} = 0.800$) and 4D-Trinomial-$186$ ($[[186,30,9]]$, $w_S = 9$, $J_{\text{norm}} = 0.667$)—rescaling $J = 4/\overline{\text{deg}}$ so every model shares the identical single-spin-flip excitation gap $\Delta E_1 = 4$. (By comparison, 4D hyperbolic $\{5,3,3,5\}$ codes~\cite{Breuckmann2022} require $w_S = 10$ and $n > 1{,}000$ to exceed $d = 8$.)
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_uncensored_thermal_kmc.png}
+    \caption{(a)~Uncensored multi-threaded C++20 Davies bath survival curves $P_{\text{surv}}(t)$ at $\beta = 1.40$ ($64$ trajectories/code, $0$ step-censored up to $t = 10^8$, identical $w_S = 6, \text{deg}=4, J=1$ for all 4D toric/quaternion codes). (b)~Equal-time survival bars at $t^* = 5 \times 10^6$ with exact two-sided Fisher $p$-values versus 4D-Cubic-$L3$ ($486$ qubits); $\text{BP+OSD-CS10}$ auditing confirmed $0/35$ decoder rescues.}
+    \label{fig:fig2}
+\end{figure*}
+
+As shown in Fig.~\ref{fig:fig2} and Table~\ref{tab:kmc}, at $\beta = 1.40$ and matched physical time $t^* = 5 \times 10^6$, 4D-Cubic-$L3$ ($486$ qubits) retains only $2/64$ ($3.1\%$) survival ($t_{50} \in [5\times 10^5, 10^6]$). By contrast:
+\begin{itemize}
+    \item $Q(2,1,1,1)$ ($294$ qubits—$39.5\%$ fewer qubits!) retains $45/64$ ($70.3\%$, Fisher $p = 1.38 \times 10^{-16}$) at $t^* = 5\times 10^6$ and $34/64$ ($53.1\%$) at $t^* = 10^7$ (${\sim}20\times$ longer median lifetime);
+    \item $Q(2,2,1,0)$ (exact same $n = 486$ qubits!) retains $52/64$ ($81.2\%$, $p = 2.64 \times 10^{-21}$) at $t^* = 5\times 10^6$ and $45/64$ ($70.3\%$) at $t^* = 10^7$ (${\sim}40\times$ longer lifetime at identical $n, k, w_S, \text{deg}, J$);
+    \item $Q(2,2,1,1)$ ($600$ qubits, $\text{Bar}=12$) retains $62/64$ ($96.9\%$, $p = 3.40 \times 10^{-31}$) at $t^* = 5\times 10^6$ and $40/64$ ($62.5\%$) still alive at $t^* = 10^8$ ($t_{50} > 10^8$, $>200\times$ longer than 4D-Cubic-$L3$).
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Uncensored C++20 Davies thermal-bath KMC at $\beta = 1.40$ ($64$ trajectories/code, $0$ censored up to $t = 10^8$). All Fisher $p$-values compare exact survival counts against 4D-Cubic-$L3$ at the identical physical horizon $t^* = 5\times 10^6$ (except $Q(2,1,1,0)$ evaluated at $t^* = 10^5$).}
+\label{tab:kmc}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Code & $n$ & $k$ & $J$ & $t^*=10^6$ & $t^*=5\times 10^6$ & $t^*=10^7$ & $t^*=10^8$ & Median $t_{50}$ & Fisher $p$ (CS10 rescues) \\
+\midrule
+4D-Cubic-$L2$ & 96 & 6 & $1.000$ & $2/64$ & $1/64$ & $1/64$ & $1/64$ & ${\sim}10^3$ & --- \\
+4D-Cubic-$L3$ (ref) & 486 & 6 & $1.000$ & $15/64$ & $\mathbf{2/64}$ & $2/64$ & $0/64$ & $[5\times 10^5, 10^6]$ & ref ($0/0$) \\
+MS $Q(1,1,1,1)$ & 96 & 6 & $1.000$ & $8/64$ & $3/64$ & $0/64$ & $0/64$ & $[10^5, 5\times 10^5]$ & --- \\
+$Q(2,1,1,0)$ & 216 & 6 & $1.000$ & $26/64$ & $5/64$ & $2/64$ & $1/64$ & $[5\times 10^5, 10^6]$ & $4.50\times 10^{-3}$ ($0/1$) \\
+$\mathbf{Q(2,1,1,1)}$ & \textbf{294} & 6 & $1.000$ & $57/64$ & $\mathbf{45/64}$ & $\mathbf{34/64}$ & $0/64$ & $\mathbf{[10^7, 5\times 10^7]}$ & $\mathbf{1.38\times 10^{-16}}$ ($0/0$) \\
+$\mathbf{Q(2,2,1,0)}$ & \textbf{486} & 6 & $1.000$ & $60/64$ & $\mathbf{52/64}$ & $\mathbf{45/64}$ & $1/64$ & $\mathbf{[10^7, 5\times 10^7]}$ & $\mathbf{2.64\times 10^{-21}}$ ($0/1$) \\
+$\mathbf{Q(2,2,1,1)}$ & \textbf{600} & 6 & $1.000$ & $63/64$ & $\mathbf{62/64}$ & $\mathbf{60/64}$ & $\mathbf{40/64}$ & $\mathbf{> 10^8}$ & $\mathbf{3.40\times 10^{-31}}$ \\
+4D-Koszul-$144$ ($w\le 8$) & 144 & 12 & $0.800$ & $1/64$ & $0/64$ & $0/64$ & $0/64$ & $[10^5, 5\times 10^5]$ & (gap-matched qLDPC) \\
+4D-Trinom-$186$ ($w=9$) & 186 & 30 & $0.667$ & $45/64$ & $7/64$ & $2/64$ & $0/64$ & $[10^6, 5\times 10^6]$ & (gap-matched qLDPC) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ==============================================================================
+\section{Hardware-Ready Active QEC Bridges}
+\label{sec:hardware}
+
+\subsection{Active Depth-8 Zero-Idle Circuits and Decoder Convergence}
+
+Mapping our universal zero-idle Depth-8 interleaved schedule (\texttt{DEPTH8\_T8}, $0$ idle data ticks per round) onto $Q(1,1,1,1)$, $Q(2,1,1,0)$, and $Q(2,1,1,1)$ in Stim~1.16 passes $p=0$ bilateral determinism across all codes. Circuit-level distance auditing ($\text{BP+OSD-CS4}$ on the $R=4$ DEM) confirms \textbf{zero hook degradation on $Q(2,1,1,1)$} ($d_{\text{circ}} \le 15/15$ in $Z$ and $X$), cleaner than both MS-$96$ ($8/7$) and $Q(2,1,1,0)$ ($12/11$).
+
+Controlled $R=8$ benchmarks ($4{,}000$ identical $Z$-basis shots, Table~\ref{tab:active}) separate circuit quality from decoder iteration budget: under tight $W=2$ ($18$-iteration, $0\%$ OSD) streaming, $Q(2,1,1,1)$ is iteration-starved on its $3\times$-larger $686$-qubit DEM ($10/4{,}000$ under SI1000-1x $p=0.002$), whereas expanding to $W=3$ ($40$ iterations, still $0\%$ OSD) drops failures $5\times$ to $2/4{,}000$ and full-block $\text{BP+OSD-CS4}$ achieves $\mathbf{0/4{,}000}$ under both SD6 and SI1000-1x $p=0.002$ (vs.\ $5/4{,}000$ for MS-$96$).
+
+\begin{table}[t]
+\centering
+\caption{Active Depth-8 zero-idle circuit audit ($R=8$, $p=0.002$, $4{,}000$ identical $Z$-basis shots) separating decoder budget from circuit distance $d_{\text{circ}}$.}
+\label{tab:active}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Code ($d_{\text{circ}}$ Z/X) & Model & Simd8 $W{=}2$ & Simd8 $W{=}3$ & BP+OSD-CS4 \\
+\midrule
+MS-$96$ ($8/7$) & SD6 & $3/4000$ & $0/4000$ & $0/4000$ \\
+$Q(2,1,1,0)$ ($12/11$) & SD6 & $0/4000$ & $0/4000$ & $1/4000$ \\
+$Q(2,1,1,1)$ ($15/15$) & SD6 & $1/4000$ & $\mathbf{0/4000}$ & $\mathbf{0/4000}$ \\
+\midrule
+MS-$96$ ($8/7$) & SI1000-1x & $11/4000$ & $4/4000$ & $5/4000$ \\
+$Q(2,1,1,0)$ ($12/11$) & SI1000-1x & $1/4000$ & $1/4000$ & $1/4000$ \\
+$Q(2,1,1,1)$ ($15/15$) & SI1000-1x & $10/4000$ & $\mathbf{2/4000}$ & $\mathbf{0/4000}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ghost-Spot-Free Sheared $7\times 7$ AOD Compiler}
+
+In neutral-atom processors, an acousto-optic deflector (AOD) addressing a subset $A \subseteq S$ activates all Cartesian intersections $X(A) \times Y(A)$, creating \emph{ghost spots} $(x_a, y_b)$ ($a \neq b$) that disturb spectator atoms $c \notin A$.
+
+\begin{proposition}[Universal Pigeonhole Area Lower Bound]
+If $N \ge 5$ atoms occupy a square $[0, W]^2$ such that every pair $\{a, b\}$ can be addressed without any ghost spot falling within Euclidean distance $r_{\mathrm{ghost}}$ of a spectator $c$, then $W \ge \frac{N-3}{2\sqrt{2}}\, r_{\mathrm{ghost}}$.
+\end{proposition}
+\begin{proof}
+Set $T = 2W/(N-3)$. At most $b \le (N-3)/2$ gaps between sorted $x$-coordinates exceed $T$, leaving at most $b+1 \le (N-1)/2 < N/2$ atoms isolated in $x$, and similarly $< N/2$ in $y$. By pigeonhole, some spectator $c$ has neighbors $a, b \neq c$ with $|x_a - x_c| < T$ and $|y_b - y_c| < T$, placing $(x_a, y_b)$ within $\sqrt{2}T = 2\sqrt{2}W/(N-3)$ of $c$.
+\end{proof}
+
+Embedding an $L \times L$ block via the orthogonal sheared lattice $x(u,v) = (Lu - v)\delta$, $y(u,v) = (u + Lv)\delta$ achieves $r_{\text{ghost}} = \sqrt{2}\,\delta$ and isotropic square spacing $d_{\text{atom}} = \sqrt{L^2+1}\,\delta$, saturating the pigeonhole bound within a factor of $2.0$ in linear width ($512.5\times$ less area than a 1D diagonal at $L=32$, $N=1{,}024$). Crucially, rather than shearing a global $1{,}024$-qubit array (which inflates $d_{\text{atom}}$ to $32\,\mu\text{m}$), each $\mathbb{Z}_7 \times \mathbb{Z}_7$ sector of $Q(2,1,1,1)$ fits an exact $7 \times 7$ sheared sub-block: fixing optical clearance $\delta = 1.0\,\mu\text{m}$ ($r_{\text{ghost}} = 1.414\,\mu\text{m}$, well above optical diffraction) automatically sets $d_{\text{atom}} = \sqrt{50} = 7.071\,\mu\text{m}$—the physical Rydberg sweet spot—within $W = 48\,\mu\text{m}$ [Fig.~\ref{fig:fig3}(a)].
+
+Expressing the four quaternion generators in SNF coordinates yields $e_0=(1,0)$, $e_1=(0,1)$, $e_2=(3,2)$, and $e_3=(2,4) \in \mathbb{Z}_7^2$. Solving the exact 2D AOD tone-crossing incompatibility graph $G_{\text{cross}}$ (certifying $\chi(G_{\text{cross}}) = \omega(G_{\text{cross}})$ via Bron--Kerbosch clique bounds) proves that shearing introduces \textbf{zero extra AOD waves and zero extra shuttling time} relative to an unsheared $7\times 7$ square grid: $[2, 2, 4, 4]$ waves taking $409.8\,\mu\text{s}$ ($e_0, e_1$) and $1{,}028.6\,\mu\text{s}$ ($e_2, e_3$) under Bluvstein \textit{et al.}~\cite{Bluvstein2024} kinematics ($a_{\max} = 2750\,\text{m/s}^2$, $v_{\max} = 0.55\,\text{m/s}$, $t_{\text{ramp}} = 15\,\mu\text{s}$). Simultaneously, across 200 random arbitrary selective subsets ($4$--$10$ qubits), static spectator ghost-spot collisions ($r_{\text{crit}} = 1.0\,\mu\text{m}$) drop from $15.38$/gate (max $39$) on the square grid to $\mathbf{0.00}$ on the sheared sector (and from $10.84 \to 0.00$ on $6\times 6$ sectors for $K186$ selective gauging). A parallel Depth-8 round takes $T_{\text{round}} = 3.606\,\text{ms}$, giving hyperfine shuttling dephasing $p_{T_2} = 1.20 \times 10^{-3}$ at $T_2 = 1.5\,$s—comparable to gate error (requiring dynamical decoupling in flight), while lying comfortably above CPU streaming decoding latency ($0.2$--$2.5\,$ms).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_hardware_bridges_aod_erasure_helios.png}
+    \caption{Three hardware-ready active QEC bridges. (a)~Orthogonally sheared $7 \times 7$ sector of $Q(2,1,1,1)$ ($\delta = 1.0\,\mu\text{m}$, $d_{\text{atom}} = 7.07\,\mu\text{m}$, $W = 48\,\mu\text{m}$): all AOD ghost spots (red crosses) miss every spectator by $\ge 1.41\,\mu\text{m}$ ($0$ hits vs.\ $15.38$/gate on a square grid) with zero extra AOD waves. (b)~Heralded neutral-atom erasure conversion ($R=6$, Depth-8): $98\%$ erasure eliminates logical failures in $Q(2,1,1,1)$ up to $p_{\text{tot}} = 0.025$ ($0/600$). (c)~Quantinuum Helios 98-qubit trapped-ion benchmark of $[[54,6,6^*]]$: 1-flagged MCMR in $72$--$90$ qubits restores $d_{\text{circ}} = 6/6$, outperforming unflagged 126-qubit parallel extraction ($d_{\text{circ}} = 6/5$) by $12\times$ and achieving $20.6\times$ below break-even.}
+    \label{fig:fig3}
+\end{figure*}
+
+\subsection{Neutral-Atom Heralded Erasure Conversion}
+
+In alkaline-earth neutral-atom architectures (e.g., $^{171}\text{Yb}$), $90\%$--$98\%$ of dominant two-qubit errors can be converted into heralded erasures~\cite{Wu2022,Sahay2023,Ma2023}. Modeling exact marginal-rate-preserving DEM erasure conversion ($p_{\text{flag}} = 2 f_e p$, conditional flip probability $0.50$, unheralded Pauli residual $(1-f_e)p$) decoded via erasure-aware \texttt{BpLsdDecoder} [Fig.~\ref{fig:fig3}(b)] lifts the effective threshold of the 4D quaternion family from ${\sim}0.75\%$ (Pauli) above $2.5\%$:
+\begin{itemize}
+    \item At $p_{\text{tot}} = 0.008$ ($99.2\%$ 2Q fidelity), pure Pauli collapses ($174$--$246/600$), whereas $90\%$ and $98\%$ erasure yield $\mathbf{0/600}$ across all three quaternion codes and $\mathbf{0/300}$ on 30-logical $K186$ ($R=3$).
+    \item At $p_{\text{tot}} = 0.025$ ($97.5\%$ 2Q fidelity) with $98\%$ erasure, $Q(2,1,1,1)$ still records $\mathbf{0/600}$ failures (vs.\ $8/600$ for MS-$96$ and $1/600$ for $Q(2,1,1,0)$).
+\end{itemize}
+We note honestly that this DEM-level benchmark captures erasure information gain but does not model physical atom-reload latency between rounds.
+
+\subsection{1-Flagged MCMR ``Baby Koszul'' in 72--90 Qubits for Trapped Ions}
+
+Finally, to enable an immediate 2026--2027 hardware demonstration on all-to-all trapped-ion processors with mid-circuit measurement and reset (MCMR, e.g., 98-qubit Quantinuum Helios), we compile $Q(1,1,1,0) = [[54,6,6^*]]$ with sequential ancilla reuse. Naive unflagged MCMR ($54$ data + $18$ ancillas = $72$ qubits, 4 sequential batches) suffers a severe hook collapse to $d_{\text{circ}} = 3/3$ because separating $Z$ and $X$ batches prevents interleaved time-splitting of weight-3 hooks, failing $2{,}114/20{,}000$ blocks ($\varepsilon_L = 3.10 \times 10^{-3}$, $0.3\times$ worse than break-even at $p_{2Q} = 10^{-3}$).
+
+Partitioning the ancilla pool into syndrome + flag pairs ($9+9 \Rightarrow 72$ qubits; $18+18 \Rightarrow 90$ qubits, leaving $8$ spare qubits on Helios) and bracketing the middle four CNOTs of every weight-6 check with a single flag qubit~\cite{Chao2018} restores exact bilateral circuit distance $\mathbf{d_{\text{circ}} = 6/6}$—strictly superior to the unflagged 126-qubit parallel Depth-8 circuit ($d_{\text{circ}} = 6/5$). Under realistic Helios noise ($p_{2Q}=10^{-3}, p_{1Q}=5\times 10^{-5}, p_{\text{MR}}=10^{-3}, p_{\text{MCMR}}=10^{-4}$, $R=6$, $8{,}000$ bilateral blocks), both 1-flagged 72-qubit and 90-qubit schedules achieve $14/8{,}000$ ($\varepsilon_L = 4.87 \times 10^{-5}$, $\mathbf{20.6\times}$ below break-even), beating unflagged 126-qubit parallel extraction ($166/8{,}000$, $1.7\times$ below break-even due to its single $X$-sector weight-5 hook) by $\mathbf{12.0\times}$ while saving $36$--$54$ physical qubits [Fig.~\ref{fig:fig3}(c)]. Even under $5\times$ harsher MCMR idle noise ($p_{\text{MCMR}} = 5\times 10^{-4}$), 1-flagged 90-qubit stays $12.5\times$ below break-even ($23/8{,}000$, $\varepsilon_L = 8.00 \times 10^{-5}$). Syntax-verified OpenQASM~3.0 circuits ($1{,}152$ CX gates per 2-round memory block) are provided in our public repository.
+
+% ==============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Four explicit caveats delineate the boundary of our claims: (1)~While $Q(2,1,1,1)$ breaks $d^2/n = 2/3$ among weight-6 4D toric quotients, all instances in this family remain fixed at $k=6$ ($k/n \to 0$ asymptotically); higher-rate memories require non-binomial differentials or hyperbolic/lifted-product constructions at higher check weight. (2)~Exact MILP certification was completed through $n = 294$ ($d = 15^*$); distances for $n = 486$ ($\le 17$) and $n = 600$ ($\le 18$) remain tight $\text{BP+OSD-CS10}$ upper bounds matching their fundamental bivector areas. (3)~Our sheared-AOD compiler proves zero static ghost-spot collisions and optimal non-crossing waves, but full in-flight corridor routing and hyperfine dynamical decoupling remain necessary to suppress the $1.20 \times 10^{-3}$ shuttling dephasing per round. (4)~Realizing passive thermal self-correction in hardware still requires native 6-body interactions or low-overhead perturbative gadgets. Within these clearly stated boundaries, Lipschitz quaternion quotients establish a rigorously certified benchmark connecting 4D algebraic topology, passive thermal memory physics, and near-term 72--300 qubit hardware.
+
+\begin{acknowledgments}
+All code, exact MILP certificate logs, C++20 Davies KMC source, OpenQASM~3.0 circuits, and figure-generation scripts are openly available at \url{https://github.com/JVCSampaio/lipschitz-4d-qec}.
+\end{acknowledgments}
+
+\begin{thebibliography}{10}
+
+\bibitem{Dennis2002}
+E.~Dennis, A.~Kitaev, A.~Landahl, and J.~Preskill,
+``Topological quantum memory,''
+\href{https://doi.org/10.1063/1.1499754}{J. Math. Phys. \textbf{43}, 4452 (2002)}.
+
+\bibitem{Alicki2010}
+R.~Alicki, M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+``On thermal stability of topological qubit in Kitaev's 4D model,''
+\href{https://doi.org/10.1142/S1230161210000023}{Open Syst. Inf. Dyn. \textbf{17}, 1 (2010)}.
+
+\bibitem{Brown2016}
+B.~J. Brown, D.~Loss, J.~K. Pachos, C.~N. Self, and J.~R. Wootton,
+``Quantum memories at finite temperature,''
+\href{https://doi.org/10.1103/RevModPhys.88.045005}{Rev. Mod. Phys. \textbf{88}, 045005 (2016)}.
+
+\bibitem{Bombin2015}
+H.~Bomb\'in,
+``Single-shot fault-tolerant quantum error correction,''
+\href{https://doi.org/10.1103/PhysRevX.5.031043}{Phys. Rev. X \textbf{5}, 031043 (2015)}.
+
+\bibitem{Campbell2019}
+E.~T. Campbell,
+``A theory of single-shot error correction for adversarial noise,''
+\href{https://doi.org/10.1088/2058-9565/aafc8f}{Quantum Sci. Technol. \textbf{4}, 025006 (2019)}.
+
+\bibitem{Aasen2025}
+D.~Aasen, M.~B. Hastings, V.~Kliuchnikov \textit{et al.},
+``Four-dimensional geometric quantum error-correcting codes,''
+\href{https://arxiv.org/abs/2506.15130}{arXiv:2506.15130 (2025)}.
+
+\bibitem{Lin2025}
+H.-K. Lin, X.~Lim, A.~A. Kovalev, and L.~P. Pryadko,
+``Abelian multi-cycle codes for single-shot error correction,''
+\href{https://arxiv.org/abs/2506.16910}{arXiv:2506.16910 (2025)}.
+
+\bibitem{Breuckmann2022}
+N.~P. Breuckmann and V.~Londe,
+``Single-shot decoding of linear rate LDPC quantum codes with high performance,''
+\href{https://doi.org/10.1109/TIT.2021.3122352}{IEEE Trans. Inf. Theory \textbf{68}, 272 (2022)}.
+
+\bibitem{Bluvstein2024}
+D.~Bluvstein \textit{et al.},
+``Logical quantum processor based on reconfigurable atom arrays,''
+\href{https://doi.org/10.1038/s41586-023-06927-3}{Nature \textbf{626}, 58 (2024)}.
+
+\bibitem{Wu2022}
+Y.~Wu, S.~Kolkowitz, S.~Puri, and J.~D. Thompson,
+``Erasure conversion for fault-tolerant quantum computing in alkaline earth Rydberg atom arrays,''
+\href{https://doi.org/10.1038/s41467-022-32094-6}{Nat. Commun. \textbf{13}, 4657 (2022)}.
+
+\bibitem{Sahay2023}
+K.~Sahay, J.~Jin, J.~Claes, J.~D. Thompson, and S.~Puri,
+``High-threshold codes for neutral-atom qubits with biased erasure errors,''
+\href{https://doi.org/10.1103/PhysRevX.13.041013}{Phys. Rev. X \textbf{13}, 041013 (2023)}.
+
+\bibitem{Ma2023}
+S.~Ma \textit{et al.},
+``High-fidelity gates and mid-circuit erasure conversion in an atomic qubit,''
+\href{https://doi.org/10.1038/s41586-023-06438-1}{Nature \textbf{622}, 279 (2023)}.
+
+\bibitem{Chao2018}
+R.~Chao and B.~W. Reichardt,
+``Quantum error correction with only two extra qubits,''
+\href{https://doi.org/10.1103/PhysRevLett.121.050502}{Phys. Rev. Lett. \textbf{121}, 050502 (2018)}.
+
+\end{thebibliography}
+
+\end{document}

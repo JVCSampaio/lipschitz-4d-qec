@@ -1,0 +1,56 @@
+{
+  "phase1": [
+    {
+      "tag": "Q294_sparse_s0_j3",
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 7.65
+    },
+    {
+      "tag": "Q294_sparse_s0_j1",
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 9.96
+    },
+    {
+      "tag": "Q294_sparse_s0_j0",
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 25.92
+    },
+    {
+      "tag": "Q294_sparse_s0_j4",
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 26.53
+    },
+    {
+      "tag": "Q294_sparse_s0_j2",
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 28.15
+    },
+    {
+      "tag": "Q294_sparse_s0_j5",
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 38.29
+    }
+  ],
+  "phase2": [],
+  "proved_duals": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "witnesses": []
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use lipschitz-4d-qec in your research, please cite the software and associated manuscript."
+type: software
+title: "lipschitz-4d-qec: 4D Lipschitz Quaternion Toric Codes for Passive Thermal Self-Correction and Hardware-Ready Single-Shot QEC"
+authors:
+  - family-names: "Sampaio"
+    given-names: "João Vitor"
+    orcid: "https://orcid.org/0009-0007-5090-0524"
+repository-code: "https://github.com/JVCSampaio/lipschitz-4d-qec"
+license: Apache-2.0
+keywords:
+  - quantum error correction
+  - self-correcting quantum memory
+  - 4D toric code
+  - Lipschitz quaternions
+  - neutral-atom AOD routing
+  - heralded erasure
+  - flag-qubit MCMR
+version: "0.1.0"
+date-released: "2026-12-26"

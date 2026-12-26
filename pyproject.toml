@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lipschitz-4d-qec"
+version = "0.1.0"
+description = "4D Lipschitz Quaternion Quantum Codes: Exact Breaking of the 2/3 Distance-Squared Ratio, Uncensored Weight-6 Thermal Self-Correction, and Hardware-Ready Neutral-Atom & Trapped-Ion Compilers"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "João Vitor Sampaio"}]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "stim>=1.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "matplotlib>=3.7", "ldpc>=2.0"]
+
+[tool.setuptools.packages.find]
+include = ["lipschitz_qec*"]

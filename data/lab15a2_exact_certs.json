@@ -1,0 +1,221 @@
+{
+  "q216_s4_j4": {
+    "tag": "Q216_s4_j4",
+    "dual_j": 4,
+    "status": "PROVEN_INFEASIBLE",
+    "wit": null,
+    "dt": 0.51
+  },
+  "q294_s0_branches": [
+    {
+      "tag": "Q294_s0_j0_b0(q38)",
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 26.01
+    },
+    {
+      "tag": "Q294_s0_j1_b0(q38)",
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 31.08
+    },
+    {
+      "tag": "Q294_s0_j0_b1(q49)",
+      "dual_j": 0,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 47.34
+    },
+    {
+      "tag": "Q294_s0_j0_b2(q56)",
+      "dual_j": 0,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 47.32
+    },
+    {
+      "tag": "Q294_s0_j0_b3(q98)",
+      "dual_j": 0,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 47.19
+    },
+    {
+      "tag": "Q294_s0_j0_b4(q99)",
+      "dual_j": 0,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 47.25
+    },
+    {
+      "tag": "Q294_s0_j2_b0(q38)",
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 16.36
+    },
+    {
+      "tag": "Q294_s0_j1_b1(q49)",
+      "dual_j": 1,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 47.07
+    },
+    {
+      "tag": "Q294_s0_j1_b2(q56)",
+      "dual_j": 1,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.69
+    },
+    {
+      "tag": "Q294_s0_j1_b4(q99)",
+      "dual_j": 1,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.53
+    },
+    {
+      "tag": "Q294_s0_j1_b3(q98)",
+      "dual_j": 1,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.85
+    },
+    {
+      "tag": "Q294_s0_j2_b1(q49)",
+      "dual_j": 2,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.99
+    },
+    {
+      "tag": "Q294_s0_j2_b2(q56)",
+      "dual_j": 2,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.73
+    },
+    {
+      "tag": "Q294_s0_j2_b3(q98)",
+      "dual_j": 2,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.77
+    },
+    {
+      "tag": "Q294_s0_j2_b4(q99)",
+      "dual_j": 2,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.98
+    },
+    {
+      "tag": "Q294_s0_j3_b0(q38)",
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 36.61
+    },
+    {
+      "tag": "Q294_s0_j3_b1(q49)",
+      "dual_j": 3,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.45
+    },
+    {
+      "tag": "Q294_s0_j3_b2(q56)",
+      "dual_j": 3,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.46
+    },
+    {
+      "tag": "Q294_s0_j3_b3(q98)",
+      "dual_j": 3,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.57
+    },
+    {
+      "tag": "Q294_s0_j4_b0(q38)",
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 40.22
+    },
+    {
+      "tag": "Q294_s0_j3_b4(q99)",
+      "dual_j": 3,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.98
+    },
+    {
+      "tag": "Q294_s0_j4_b1(q49)",
+      "dual_j": 4,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.26
+    },
+    {
+      "tag": "Q294_s0_j4_b2(q56)",
+      "dual_j": 4,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.4
+    },
+    {
+      "tag": "Q294_s0_j4_b3(q98)",
+      "dual_j": 4,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.6
+    },
+    {
+      "tag": "Q294_s0_j5_b0(q38)",
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 33.3
+    },
+    {
+      "tag": "Q294_s0_j5_b1(q49)",
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 33.16
+    },
+    {
+      "tag": "Q294_s0_j4_b4(q99)",
+      "dual_j": 4,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 46.53
+    },
+    {
+      "tag": "Q294_s0_j5_b2(q56)",
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 37.54
+    },
+    {
+      "tag": "Q294_s0_j5_b4(q99)",
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 34.43
+    },
+    {
+      "tag": "Q294_s0_j5_b3(q98)",
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 45.42
+    }
+  ]
+}

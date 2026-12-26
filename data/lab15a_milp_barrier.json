@@ -1,0 +1,510 @@
+{
+  "res_216": [
+    {
+      "sec_s": 0,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 4.3
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 5.42
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 5.77
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.83
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.9
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.8
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.39
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.81
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 3.16
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.41
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.41
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.42
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.42
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 8.41
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.41
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.41
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.63
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.54
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.53
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.38
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 4,
+      "status": "TIMEOUT(4)",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.39
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.38
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.4
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.38
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.35
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.29
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.29
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 10.17
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 14.6
+    }
+  ],
+  "res_294": [
+    {
+      "sec_s": 0,
+      "dual_j": 0,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 30.92
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 2,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 30.93
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 4,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 30.96
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 1,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 30.97
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 3,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 30.97
+    },
+    {
+      "sec_s": 0,
+      "dual_j": 5,
+      "status": "TIMEOUT(1)",
+      "wit": null,
+      "dt": 31.02
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.13
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.13
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.14
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.18
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.16
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.16
+    },
+    {
+      "sec_s": 2,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.16
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.17
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 9.65
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.18
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.18
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 11.56
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 11.88
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 12.74
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.15
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.17
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.2
+    },
+    {
+      "sec_s": 1,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 14.61
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.21
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.21
+    },
+    {
+      "sec_s": 4,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.19
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 0,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.17
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 1,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.12
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 5.89
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 2,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 1.04
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.86
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.57
+    },
+    {
+      "sec_s": 5,
+      "dual_j": 4,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 0.7
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 3,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 7.69
+    },
+    {
+      "sec_s": 3,
+      "dual_j": 5,
+      "status": "PROVEN_INFEASIBLE",
+      "wit": null,
+      "dt": 7.2
+    }
+  ]
+}
