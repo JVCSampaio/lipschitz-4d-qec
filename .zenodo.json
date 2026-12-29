@@ -1,0 +1,26 @@
+{
+  "title": "lipschitz-4d-qec: 4D Lipschitz Quaternion Toric Codes for Passive Thermal Self-Correction and Hardware-Ready Single-Shot QEC",
+  "description": "4D Lipschitz quaternion toric codes T^4_q = Z^4 / M(q)Z^4 preserving weight-6 stabilizers, degree-4 qubits, weight-8 bilateral metachecks, zero 4-cycles, and Depth-1 Fold-H/Fold-CZ gates while breaking the d^2/n = 2/3 Hadamard benchmark (certified [[294, 6, 15*]] with d^2/n = 0.7653 via standalone HiGHS MILP). Includes uncensored C++20 Davies thermal bath KMC simulations, high-statistics active QEC thresholds, neutral-atom AOD and trapped-ion compilers, datasets, and camera-ready LaTeX manuscript.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Sampaio, João Vitor",
+      "affiliation": "Independent Researcher, Brazil",
+      "orcid": "0009-0007-5090-0524"
+    }
+  ],
+  "keywords": [
+    "quantum error correction",
+    "self-correcting quantum memory",
+    "4D toric code",
+    "Lipschitz quaternions",
+    "single-shot decoding",
+    "Davies thermal bath",
+    "neutral-atom AOD routing",
+    "heralded erasure",
+    "flag-qubit MCMR"
+  ],
+  "version": "v0.2.1"
+}

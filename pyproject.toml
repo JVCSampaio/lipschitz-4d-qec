@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lipschitz-4d-qec"
-version = "0.2.0"
+version = "0.2.1"
 description = "4D Lipschitz Quaternion Quantum Codes: Exact Breaking of the 2/3 Distance-Squared Ratio, Uncensored Weight-6 Thermal Self-Correction, and Hardware-Ready Neutral-Atom & Trapped-Ion Compilers"
 readme = "README.md"
 license = {text = "Apache-2.0"}
