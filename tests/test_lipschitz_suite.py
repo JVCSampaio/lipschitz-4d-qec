@@ -125,6 +125,22 @@ def test_milp_certificate_integrity():
     assert len(d15a3["witnesses"]) == 0
 
 
+def test_sparse_dual_witnesses_all_four_codes():
+    """Verify explicit upper-bound witnesses (weights 6, 8, 12, 15), zero syndrome, non-triviality, and rank-6 cohomology."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    from reprove_milp_exact import CODE_SPECS, build_verified_dual_basis
+
+    for n_code, (q, d_target) in CODE_SPECS.items():
+        code = build_4d_toric_quotient(quaternion_mat(*q), f"Q{q}")
+        assert verify_hodge_self_duality(code)
+        L_sp, meta = build_verified_dual_basis(code)
+        assert L_sp.shape == (6, n_code)
+        assert meta["min_weight"] == d_target
+        assert meta["syndrome_zero_all"] and meta["nontrivial_all"]
+        assert meta["dual_rank_over_stabilizers"] == 6 and meta["identical_cohomology"]
+
+
 def test_depth1_transversal_fold_gates():
     for q in [(1, 1, 1, 0), (1, 1, 1, 1), (2, 1, 1, 0), (2, 1, 1, 1)]:
         c = build_4d_toric_quotient(quaternion_mat(*q))

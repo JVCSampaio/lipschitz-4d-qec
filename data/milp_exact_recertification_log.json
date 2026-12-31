@@ -1,0 +1,1508 @@
+{
+  "solver": {
+    "backend": "scipy.optimize.milp (HiGHS)",
+    "scipy_version": "1.18.1",
+    "numpy_version": "2.5.4",
+    "python_version": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "options": {
+      "mip_rel_gap": 0.0,
+      "time_limit_s": 180.0,
+      "highs_default_feasibility_tol": 1e-07,
+      "highs_default_integrality_tol": 1e-06
+    },
+    "proof_coverage": {
+      "hodge_self_duality": "P_row H_Z P_J = H_X => d_X = d_Z",
+      "orientation_coverage": "6 sectors s in {0..5} via transitive G_q translation symmetry (x[<sN]=0, x[sN]=1)",
+      "dual_functional_independence": "6 linearly independent dual cohomology vectors spanning ker(H_X)/im(H_Z^T)"
+    }
+  },
+  "total_wall_s": 30.91,
+  "certificates": {
+    "54": {
+      "q": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "n": 54,
+      "k": 6,
+      "d_certified": 6,
+      "d2_over_n": 0.6666666666666666,
+      "hodge_self_dual": true,
+      "upper_bound_witness_audit": {
+        "weights": [
+          7,
+          6,
+          9,
+          6,
+          6,
+          9
+        ],
+        "min_weight": 6,
+        "min_weight_witness": [
+          12,
+          13,
+          14,
+          30,
+          31,
+          32
+        ],
+        "syndrome_zero_all": true,
+        "nontrivial_all": true,
+        "dual_rank_over_stabilizers": 6,
+        "identical_cohomology": true
+      },
+      "lower_bound_max_wt_excluded": 5,
+      "subproblems_total": 36,
+      "subproblems_infeasible": 36,
+      "wall_s": 0.353,
+      "max_subproblem_s": 0.0643,
+      "subproblems": [
+        {
+          "sec_s": 0,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0643
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.012
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.01
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0104
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.01
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0108
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0132
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0106
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.012
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0116
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0146
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0175
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0125
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0049
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0115
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0115
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0118
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0088
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0106
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0091
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0096
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0086
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0094
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0104
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0032
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0022
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0017
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0014
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0014
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0014
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0013
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0013
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0013
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0014
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0015
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0015
+        }
+      ]
+    },
+    "96": {
+      "q": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 96,
+      "k": 6,
+      "d_certified": 8,
+      "d2_over_n": 0.6666666666666666,
+      "hodge_self_dual": true,
+      "upper_bound_witness_audit": {
+        "weights": [
+          12,
+          8,
+          12,
+          12,
+          8,
+          8
+        ],
+        "min_weight": 8,
+        "min_weight_witness": [
+          24,
+          31,
+          40,
+          47,
+          56,
+          63,
+          72,
+          79
+        ],
+        "syndrome_zero_all": true,
+        "nontrivial_all": true,
+        "dual_rank_over_stabilizers": 6,
+        "identical_cohomology": true
+      },
+      "lower_bound_max_wt_excluded": 7,
+      "subproblems_total": 36,
+      "subproblems_infeasible": 36,
+      "wall_s": 0.711,
+      "max_subproblem_s": 0.0786,
+      "subproblems": [
+        {
+          "sec_s": 0,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0358
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0265
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0446
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0786
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0413
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0455
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0224
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0249
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0238
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0262
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0207
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0259
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0077
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0084
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0085
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0085
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0082
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0084
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0236
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0106
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0187
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0159
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0331
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0284
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0026
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0022
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0035
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0035
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0035
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0036
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.003
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0031
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.003
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0033
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0028
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0019
+        }
+      ]
+    },
+    "216": {
+      "q": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "n": 216,
+      "k": 6,
+      "d_certified": 12,
+      "d2_over_n": 0.6666666666666666,
+      "hodge_self_dual": true,
+      "upper_bound_witness_audit": {
+        "weights": [
+          12,
+          12,
+          12,
+          12,
+          14,
+          14
+        ],
+        "min_weight": 12,
+        "min_weight_witness": [
+          22,
+          41,
+          72,
+          107,
+          117,
+          136,
+          147,
+          154,
+          160,
+          166,
+          173,
+          215
+        ],
+        "syndrome_zero_all": true,
+        "nontrivial_all": true,
+        "dual_rank_over_stabilizers": 6,
+        "identical_cohomology": true
+      },
+      "lower_bound_max_wt_excluded": 11,
+      "subproblems_total": 36,
+      "subproblems_infeasible": 36,
+      "wall_s": 9.111,
+      "max_subproblem_s": 6.64,
+      "subproblems": [
+        {
+          "sec_s": 0,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 1.7089
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 6.64
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.7835
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 3.4265
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 4.4737
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.7105
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.3498
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.1693
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 1.1811
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 5.4879
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 1.0142
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.4488
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0123
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0151
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0149
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.012
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0114
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0157
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.6461
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0365
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.2753
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.2527
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0966
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.4977
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0069
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0062
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0064
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0057
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0062
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0058
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0058
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0055
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0054
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0045
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0043
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0061
+        }
+      ]
+    },
+    "294": {
+      "q": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "n": 294,
+      "k": 6,
+      "d_certified": 15,
+      "d2_over_n": 0.7653061224489796,
+      "hodge_self_dual": true,
+      "upper_bound_witness_audit": {
+        "weights": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "min_weight": 15,
+        "min_weight_witness": [
+          8,
+          9,
+          16,
+          33,
+          40,
+          57,
+          58,
+          82,
+          132,
+          193,
+          204,
+          229,
+          236,
+          253,
+          278
+        ],
+        "syndrome_zero_all": true,
+        "nontrivial_all": true,
+        "dual_rank_over_stabilizers": 6,
+        "identical_cohomology": true
+      },
+      "lower_bound_max_wt_excluded": 14,
+      "subproblems_total": 36,
+      "subproblems_infeasible": 36,
+      "wall_s": 20.735,
+      "max_subproblem_s": 17.8155,
+      "subproblems": [
+        {
+          "sec_s": 0,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 11.3251
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 5.8847
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 17.8155
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 12.0486
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 6.8532
+        },
+        {
+          "sec_s": 0,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 8.2796
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.7907
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 4.0259
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 8.9692
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 2.9184
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 2.0316
+        },
+        {
+          "sec_s": 1,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 4.1577
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0149
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0191
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0183
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0172
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0209
+        },
+        {
+          "sec_s": 2,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0201
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.2187
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.1648
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.2924
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 5.4391
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 1.0334
+        },
+        {
+          "sec_s": 3,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 3.5597
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0086
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0087
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.009
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0091
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0095
+        },
+        {
+          "sec_s": 4,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0082
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 0,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0066
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 1,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0072
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 2,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0063
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 3,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0072
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 4,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0072
+        },
+        {
+          "sec_s": 5,
+          "dual_j": 5,
+          "scipy_status": 2,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "status": "PROVEN_INFEASIBLE",
+          "wit": null,
+          "dt": 0.0073
+        }
+      ]
+    }
+  }
+}
